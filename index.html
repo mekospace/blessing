@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HIGOGO · AI 定制祝福片场 | 给TA整一个宇宙</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="moon">
+  <!-- Global Ambient Starfield & Themed Particle Canvas -->
+  <canvas id="bgParticles" aria-hidden="true"></canvas>
+  <div class="ambient-aura aura-1" aria-hidden="true"></div>
+  <div class="ambient-aura aura-2" aria-hidden="true"></div>
+
+  <!-- Top Hollywood Casting Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <rect width="40" height="40" rx="11" fill="#12121A"/>
+            <path d="M10 11h6v7h8v-7h6v15h-6v-4h-8v4h-6z" fill="url(#hgGrad)"/>
+            <path d="M12 28.5c4.5 4.2 11.5 4.2 16 0" stroke="url(#hgGrad)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <defs>
+              <linearGradient id="hgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFE066"/>
+                <stop offset="100%" stop-color="#FF7A00"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">HIGOGO</span>
+          <span class="brand-tag">AI 定制祝福片场</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="mobile.html" class="btn-ghost" style="text-decoration:none;">
+          <span class="ico">📱</span>
+          <span>手机版</span>
+        </a>
+        <button id="btnSamples" class="btn-ghost" type="button">
+          <span class="ico">🎬</span>
+          <span>官方样片</span>
+        </button>
+        <button id="btnSound" class="btn-ghost active" type="button" title="切换剧场音效">
+          <span class="ico" id="soundIco">🔊</span>
+          <span id="soundLabel">音效已开</span>
+        </button>
+        <button id="btnQuickDemo" class="btn-pill-gold" type="button">
+          ✨ 试看惊喜首映
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Studio Workspace -->
+  <main class="studio-shell">
+    <!-- Hero Marquee Strip -->
+    <section class="hero-banner">
+      <div class="marquee-bulbs" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="live-dot"></span>
+          <span>HIGOGO · 全球海选定制厅 · 祝福界天花板</span>
+        </div>
+        <h1 class="hero-title">
+          给TA整一个<span class="text-gradient">宇宙</span>，谁来送祝福你说了算！
+        </h1>
+        <p class="hero-sub">
+          包下月球做蛋糕、请海底乐团开交响、让财神爷和墨镜橘猫亲自点名——填好主角名字与专属彩蛋，30 秒生成让人尖叫的专属祝福首映礼。
+        </p>
+      </div>
+      <div class="hero-presets">
+        <span class="preset-label">⚡ 一键套用爆款剧本：</span>
+        <button class="preset-chip" data-preset="moon_bday" type="button">🌙 包下月球过生日</button>
+        <button class="preset-chip" data-preset="ocean_bday" type="button">🐧 海底乐团音乐会</button>
+        <button class="preset-chip" data-preset="santa_xmas" type="button">🎅 圣诞老人揭秘彩蛋</button>
+        <button class="preset-chip" data-preset="caishen_cny" type="button">🧧 财神爷暴富点名</button>
+        <button class="preset-chip" data-preset="cat_boba" type="button">🧋 霸总橘猫包热量</button>
+        <button class="preset-chip" data-preset="ai_twin" type="button">🎭 本人 AI 分身登台</button>
+      </div>
+    </section>
+
+    <!-- Two-Column Studio: Left Configurator / Right Live 9:16 Director Monitor -->
+    <section class="studio-grid">
+      <!-- LEFT: 4-Step Customization Deck -->
+      <div class="config-column">
+
+        <!-- STEP 1: Festival / Occasion -->
+        <article class="studio-card" id="stepFestival">
+          <div class="card-head">
+            <div class="step-badge">01</div>
+            <div>
+              <h2>选择祝福节日与场景氛围</h2>
+              <p>切换节日后，整个宇宙片场的光影粒子与台词灵感会瞬间同步变形</p>
+            </div>
+          </div>
+          <div class="festival-grid" id="festivalGrid" role="radiogroup" aria-label="选择节日">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="custom-festival-wrap hidden" id="customFestivalWrap">
+            <label for="inputCustomFestival">输入你的专属节日 / 纪念日名称</label>
+            <input id="inputCustomFestival" type="text" maxlength="16" placeholder="例如：结婚三周年、乔迁之喜、升职加薪、闺蜜纪念日..." />
+          </div>
+        </article>
+
+        <!-- STEP 2: Global Casting (Character / Scene) -->
+        <article class="studio-card" id="stepCasting">
+          <div class="card-head">
+            <div class="step-badge">02</div>
+            <div>
+              <h2>全球海选 · 指定谁来出镜演祝福</h2>
+              <p>点选一位超级大咖登台，右侧监视器实时切换片场机位</p>
+            </div>
+            <span class="casting-count">全员待命 · 6 位大咖</span>
+          </div>
+
+          <div class="casting-grid" id="castingGrid" role="radiogroup" aria-label="选择出演大咖">
+            <!-- 6 Illustrated 3D-Tilt Casting Cards populated by app.js -->
+          </div>
+
+          <!-- Special AI Twin Upload & Voice Panel (Shown when AI Twin is selected) -->
+          <div class="ai-twin-drawer hidden" id="aiTwinDrawer">
+            <div class="twin-drawer-head">
+              <span class="twin-pill">🎭 AI 分身专属工作室</span>
+              <span class="twin-tip">请使用本人或已获授权的照片与声音</span>
+            </div>
+            <div class="twin-controls">
+              <label class="upload-box" id="photoUploadBox">
+                <input type="file" id="twinPhotoInput" accept="image/*" hidden />
+                <img id="twinPhotoPreview" class="hidden" alt="AI 分身照片预览" />
+                <div class="upload-placeholder" id="photoPlaceholder">
+                  <span class="upload-ico">📸</span>
+                  <strong>上传出镜照片</strong>
+                  <small>支持正面清晰人像，自动合成舞台聚光灯效果</small>
+                </div>
+              </label>
+
+              <div class="voice-box">
+                <div class="voice-header">
+                  <strong>🎙️ 声音克隆 / 授权样本</strong>
+                  <span id="voiceStatusTag" class="voice-status">未录制</span>
+                </div>
+                <div class="voice-wave" id="voiceWave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="voice-actions">
+                  <button type="button" id="btnRecordVoice" class="btn-voice">
+                    🔴 点击录制 5 秒声纹示例
+                  </button>
+                </div>
+                <label class="auth-check">
+                  <input type="checkbox" id="twinAuthCheck" checked />
+                  <span>我确认已获得照片与声音本人的合法使用授权</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 3: Protagonists & Secret Easter Egg -->
+        <article class="studio-card" id="stepPeople">
+          <div class="card-head">
+            <div class="step-badge">03</div>
+            <div>
+              <h2>填写主角信息 & 专属惊喜彩蛋</h2>
+              <p>越私密有趣的小细节，大咖念出来越让人惊呼“你怎么连这都知道！”</p>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inputRecipient">送给谁（被祝福人）<span class="req">*</span></label>
+              <div class="input-wrap">
+                <span class="field-ico">🌟</span>
+                <input id="inputRecipient" type="text" maxlength="16" value="阿梨" placeholder="例如：阿梨、王总、小宇、李小美" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="inputSender">谁送的（祝福人）<span class="req">*</span></label>
+              <div class="input-wrap">
+                <span class="field-ico">💌</span>
+                <input id="inputSender" type="text" maxlength="16" value="你的宇宙合伙人" placeholder="例如：小明、最爱你的闺蜜" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>你们的关系（自动匹配称呼与语气）</label>
+            <div class="chip-row" id="relationChips">
+              <button type="button" class="mini-chip active" data-val="闺蜜死党">👯 闺蜜 / 死党</button>
+              <button type="button" class="mini-chip" data-val="恋人伴侣">💞 恋人 / 伴侣</button>
+              <button type="button" class="mini-chip" data-val="老板客户">💼 老板 / 客户</button>
+              <button type="button" class="mini-chip" data-val="宝贝孩子">🧸 宝贝 / 孩子</button>
+              <button type="button" class="mini-chip" data-val="爸妈长辈">🏡 爸妈 / 长辈</button>
+              <button type="button" class="mini-chip" data-val="同事朋友">🎉 同事 / 朋友</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inputEasterEgg">
+              专属彩蛋细节 <span class="opt-tag">强烈建议填！制造“破防/爆笑”瞬间</span>
+            </label>
+            <div class="input-wrap">
+              <span class="field-ico">🎁</span>
+              <input id="inputEasterEgg" type="text" maxlength="40" value="一直念叨想去月球看星星" placeholder="例如：最近刚换了两颗门牙 / 天天喝芋泥波波奶茶 / 今年冲业绩第一" />
+            </div>
+            <div class="egg-suggestions" id="eggSuggestions">
+              <span>灵感直填：</span>
+              <button type="button" class="egg-pill" data-egg="最近刚换了两颗牙">🦷 刚换了两颗牙</button>
+              <button type="button" class="egg-pill" data-egg="每天离不开珍珠奶茶">🧋 每天离不开奶茶</button>
+              <button type="button" class="egg-pill" data-egg="今年订单接到手软、暴富失眠">💰 订单接到手软</button>
+              <button type="button" class="egg-pill" data-egg="一直想去海边听交响乐">🌊 想去海边听海</button>
+              <button type="button" class="egg-pill" data-egg="许愿永远18岁不加班">✨ 永远18岁不加班</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 4: Script, Tone & Reveal Style -->
+        <article class="studio-card" id="stepScript">
+          <div class="card-head">
+            <div class="step-badge">04</div>
+            <div>
+              <h2>定制台词 & 惊喜揭晓方式</h2>
+              <p>AI 已根据你的角色和彩蛋自动写好剧本，也可随时换一句或亲自改词</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-bar">
+              <label>台词风格</label>
+              <button type="button" id="btnRegenScript" class="btn-ai-magic">
+                🪄 AI 换一句高能台词
+              </button>
+            </div>
+            <div class="chip-row" id="toneChips">
+              <button type="button" class="mini-chip active" data-val="epic">🚀 脑洞震撼</button>
+              <button type="button" class="mini-chip" data-val="funny">😂 爆笑整活</button>
+              <button type="button" class="mini-chip" data-val="warm">🥹 温暖走心</button>
+              <button type="button" class="mini-chip" data-val="wealth">🤑 霸气暴富</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-bar">
+              <label for="inputMessage">大咖台词内容（可自由编辑）</label>
+              <span class="char-count"><span id="msgCharCount">0</span> / 120</span>
+            </div>
+            <textarea id="inputMessage" rows="3" maxlength="120" placeholder="写下你想让大咖对TA说的话..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label>片尾署名方式</label>
+              <div class="segmented" id="revealModeGroup">
+                <button type="button" class="seg-btn active" data-val="mystery">🎁 盲盒悬念揭晓</button>
+                <button type="button" class="seg-btn" data-val="public">✨ 开场直接署名</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>特别互动彩蛋</label>
+              <div class="segmented" id="fxIntensityGroup">
+                <button type="button" class="seg-btn active" data-val="max">🎆 宇宙级满屏特效</button>
+                <button type="button" class="seg-btn" data-val="soft">🌟 梦幻微光氛围</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Cinema Action CTA -->
+          <div class="launch-bar">
+            <button type="button" id="btnLaunch" class="btn-launch">
+              <span class="launch-shine"></span>
+              <span class="launch-ico">🎬</span>
+              <span class="launch-text">
+                <strong>正式开拍 · 生成专属惊喜首映</strong>
+                <small>实时合成全屏剧场动画 · 支持生成分享链接与纪念海报</small>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT: Sticky 9:16 Live Director's Monitor -->
+      <aside class="preview-column">
+        <div class="monitor-sticky">
+          <div class="monitor-header">
+            <div class="rec-indicator">
+              <span class="rec-dot"></span>
+              <span>DIRECTOR MONITOR · 实时预览</span>
+            </div>
+            <span class="monitor-res">9:16 竖屏剧场</span>
+          </div>
+
+          <!-- 9:16 Phone Stage -->
+          <div class="phone-frame" id="previewPhone">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="stage-viewport" id="previewStage">
+              <img id="previewBgImg" class="stage-bg-img" src="assets/moon.jpg" alt="场景预览" />
+              <div class="stage-vignette"></div>
+              <canvas id="previewCanvas" class="stage-particles"></canvas>
+
+              <!-- Top Overlay HUD -->
+              <div class="stage-top-hud">
+                <div class="stage-brand-pill">
+                  <span class="mini-h-icon">H</span>
+                  <span>HIGOGO</span>
+                </div>
+                <div class="stage-scene-pill" id="previewScenePill">
+                  <span class="scene-num" id="previewSceneNum">01</span>
+                  <span id="previewSceneName">月球生日会</span>
+                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+
+              <!-- Optional User Twin Badge when AI Twin selected -->
+              <div class="stage-twin-avatar hidden" id="previewTwinBadge">
+                <img id="previewTwinImg" alt="分身头像" />
+                <span>AI 分身已就位</span>
+              </div>
+
+              <!-- Center Floating Festival Stamp -->
+              <div class="stage-festival-tag" id="previewFestivalTag">🎂 生日惊喜 · 专属定制</div>
+
+              <!-- Bottom Live Subtitle & Signature -->
+              <div class="stage-bottom-hud">
+                <div class="voice-connect-pill" id="previewConnectPill">
+                  <span class="dot"></span>
+                  <span id="previewConnectText">月球连线中</span>
+                  <span class="wave-mini"><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+
+                <div class="kinetic-subtitle" id="previewSubtitle">
+                  报告阿梨！月球牌生日蛋糕，准备点蜡烛！
+                </div>
+
+                <div class="stage-signature" id="previewSignature">
+                  <span class="sig-to">TO: <strong id="previewToName">阿梨</strong></span>
+                  <span class="sig-sep">·</span>
+                  <span class="sig-from">FROM: <strong id="previewFromName">你的宇宙合伙人</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Summary Strip below Phone -->
+          <div class="monitor-meta">
+            <div class="meta-item">
+              <span class="meta-k">送给谁</span>
+              <span class="meta-v" id="metaRecipient">阿梨</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">什么节日</span>
+              <span class="meta-v" id="metaFestival">生日惊喜</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">出演大咖</span>
+              <span class="meta-v" id="metaCast">月球宇航员</span>
+            </div>
+          </div>
+
+          <div class="monitor-quick-btns">
+            <button type="button" id="btnCopyShareEarly" class="btn-sub-action">
+              🔗 复制专属惊喜链接
+            </button>
+            <button type="button" id="btnPosterEarly" class="btn-sub-action">
+              📸 下载纪念海报
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CLAPPERBOARD + CINEMATIC PRODUCTION OVERLAY
+       ========================================================= -->
+  <div id="clapperOverlay" class="clapper-overlay hidden" aria-hidden="true">
+    <div class="clapper-flash" id="clapperFlash"></div>
+    <div class="clapper-stage">
+      <div class="clapperboard" id="clapperboard">
+        <div class="clapper-top" id="clapperTop">
+          <div class="stripes"></div>
+        </div>
+        <div class="clapper-body">
+          <div class="clap-brand">HIGOGO · CASTING · 正式开拍</div>
+          <div class="clap-grid">
+            <div><small>SCENE</small><strong id="clapScene">01 月球生日会</strong></div>
+            <div><small>STARRING</small><strong id="clapTo">阿梨</strong></div>
+            <div><small>DIRECTOR</small><strong id="clapFrom">宇宙合伙人</strong></div>
+            <div><small>TAKE</small><strong>TAKE 01 · MAX</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="render-progress">
+        <div class="render-status" id="renderStatus">正在锁定宇宙片场机位...</div>
+        <div class="render-bar"><div class="render-fill" id="renderFill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-SCREEN IMMERSIVE SURPRISE PREMIERE THEATER
+       ========================================================= -->
+  <div id="theaterOverlay" class="theater-overlay hidden" role="dialog" aria-modal="true">
+    <canvas id="theaterFxCanvas" class="theater-fx-canvas"></canvas>
+
+    <!-- Close / Exit Theater Button -->
+    <button type="button" id="btnExitTheater" class="theater-close" title="返回定制片场">
+      ✕ 退出首映
+    </button>
+
+    <!-- ACT 1: MYSTERY UNBOXING INVITATION -->
+    <div id="theaterAct1" class="theater-act act-unbox">
+      <div class="unbox-card">
+        <div class="unbox-badge" id="unboxBadge">✨ HIGOGO 宇宙急件 · 查收惊喜</div>
+        <div class="gift-orb-wrap">
+          <div class="gift-ring ring-1"></div>
+          <div class="gift-ring ring-2"></div>
+          <button type="button" id="btnOpenGift" class="gift-orb">
+            <span class="gift-emoji" id="unboxEmoji">🎂</span>
+            <span class="gift-tap">点击拆开</span>
+          </button>
+        </div>
+        <h2 class="unbox-title" id="unboxTitle">给 阿梨 的专属宇宙惊喜</h2>
+        <p class="unbox-desc" id="unboxDesc">
+          有人偷偷为你动用了整个宇宙剧组，请戴上耳机准备尖叫！
+        </p>
+        <div class="unbox-from-pill" id="unboxFromPill">🎁 神秘发送人将在片尾揭晓</div>
+      </div>
+    </div>
+
+    <!-- ACT 2: AUTO-PLAYING MULTI-BEAT CINEMA PREMIERE -->
+    <div id="theaterAct2" class="theater-act act-cinema hidden">
+      <div class="cinema-frame" id="cinemaFrame">
+        <!-- Story Beat Progress Bars -->
+        <div class="beat-bars" id="beatBars">
+          <div class="beat-bar"><span></span></div>
+          <div class="beat-bar"><span></span></div>
+          <div class="beat-bar"><span></span></div>
+          <div class="beat-bar"><span></span></div>
+        </div>
+
+        <img id="cinemaBgImg" class="cinema-bg-img" src="assets/moon.jpg" alt="祝福首映画面" />
+        <div class="cinema-vignette"></div>
+
+        <!-- Top HUD -->
+        <div class="cinema-top-hud">
+          <div class="stage-brand-pill"><span class="mini-h-icon">H</span><span>HIGOGO · 独家首映</span></div>
+          <div class="stage-scene-pill">
+            <span class="scene-num" id="cinemaSceneNum">01</span>
+            <span id="cinemaSceneName">月球生日会</span>
+            <span class="eq-bars"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <!-- Twin Photo Floating Frame in Cinema -->
+        <div class="cinema-twin-card hidden" id="cinemaTwinCard">
+          <img id="cinemaTwinImg" alt="AI分身" />
+          <div class="twin-caption">✨ AI 本人分身 · 现场连线</div>
+        </div>
+
+        <!-- Center Dynamic Story Title / Badge -->
+        <div class="cinema-center-callout" id="cinemaCallout">
+          <span class="callout-kicker" id="calloutKicker">★ 全球海选一号大咖登场 ★</span>
+          <h3 class="callout-big" id="calloutBig">阿梨，生日快乐！</h3>
+        </div>
+
+        <!-- Bottom Kinetic Subtitle & Interactive Magic Button -->
+        <div class="cinema-bottom-hud">
+          <div class="voice-connect-pill">
+            <span class="dot"></span>
+            <span id="cinemaConnectText">月球连线中</span>
+            <span class="wave-mini"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="cinema-subtitle" id="cinemaSubtitle"></div>
+
+          <div class="cinema-interactive-row">
+            <button type="button" id="btnMagicBurst" class="btn-magic-burst">
+              🎆 点击放满屏烟花
+            </button>
+          </div>
+
+          <div class="cinema-end-actions hidden" id="cinemaEndActions">
+            <div class="end-signature-card" id="endSignatureCard">
+              <div class="end-sig-line">送给独一无二的 <strong id="endTo">阿梨</strong></div>
+              <div class="end-sig-from">—— 来自 <strong id="endFrom">你的宇宙合伙人</strong> 的 <span id="endFest">生日惊喜</span></div>
+            </div>
+            <div class="end-btn-grid">
+              <button type="button" id="btnReplay" class="btn-end-primary">🔄 再看一遍</button>
+              <button type="button" id="btnShareLink" class="btn-end-gold">🔗 复制惊喜链接发给TA</button>
+              <button type="button" id="btnSavePoster" class="btn-end-glass">📸 保存纪念海报</button>
+              <button type="button" id="btnMakeMyOwn" class="btn-end-glass">✨ 我也去定制一个</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cinema-tap-hint">💡 提示：点击画面任意位置即可触发满屏烟花与特效彩蛋</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OFFICIAL REFERENCE SAMPLES MODAL (PLAYS THE 2 LOCAL MP4s)
+       ========================================================= -->
+  <div id="samplesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="samples-dialog">
+      <div class="samples-head">
+        <div>
+          <h3>🎬 HIGOGO 官方定制祝福样片</h3>
+          <p>看看大家是怎么“把祝福卷到宇宙里”的</p>
+        </div>
+        <button type="button" id="btnCloseSamples" class="btn-icon-close">✕</button>
+      </div>
+      <div class="samples-tabs">
+        <button type="button" class="sample-tab active" data-video="5fff4db1598f9e9c67b3303050b682ab.mp4">
+          🌙 样片 01：包下月球 & 海底音乐会
+        </button>
+        <button type="button" class="sample-tab" data-video="6222229f6d230506fd342b17fc1a40a9.mp4">
+          🎭 样片 02：全球海选大咖 & AI 分身
+        </button>
+      </div>
+      <div class="samples-video-wrap">
+        <video id="sampleVideoPlayer" controls playsinline preload="none"
+               src="5fff4db1598f9e9c67b3303050b682ab.mp4"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Offscreen Canvas for High-Res Poster Generation -->
+  <canvas id="posterCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070812" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HIGOGO 手机版 · AI 定制祝福</title>
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body data-theme="moon">
+  <!-- PC Ambient Backdrop (Only visible on desktop screens around the phone shell) -->
+  <div class="pc-backdrop">
+    <div class="pc-aura a1" aria-hidden="true"></div>
+    <div class="pc-aura a2" aria-hidden="true"></div>
+    <div class="pc-toolbar">
+      <div class="pc-badge">📱 手机竖屏预览模式 (390×844) · 手机浏览器打开自动全屏</div>
+      <a href="index.html" class="pc-switch-link">🖥 切换电脑宽屏版</a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MOBILE APP SHELL (Full-bleed 100dvh on phones; iPhone Shell on PC)
+       ========================================================= -->
+  <div class="app-shell" id="appShell">
+    <div class="shell-notch" aria-hidden="true"></div>
+
+    <!-- TOP HALF: FULL-BLEED LIVE 9:16 DIRECTOR STAGE -->
+    <section class="live-stage" id="liveStage">
+      <img id="stageImg" class="stage-img" src="assets/moon.jpg" alt="场景预览" />
+      <div class="stage-scrim"></div>
+      <canvas id="stageParticles" class="stage-particles"></canvas>
+
+      <!-- Floating App Header -->
+      <header class="m-header">
+        <div class="m-brand">
+          <span class="m-logo">H</span>
+          <span class="m-brand-name">HIGOGO</span>
+          <span class="m-brand-pill">AI 祝福</span>
+        </div>
+        <div class="m-head-actions">
+          <button type="button" id="mBtnSamples" class="m-icon-btn" title="观看官方样片">🎬 样片</button>
+          <button type="button" id="mBtnSound" class="m-icon-btn active" title="剧场音效">🔊</button>
+        </div>
+      </header>
+
+      <!-- Live Scene & Festival Badges -->
+      <div class="m-stage-tags">
+        <span class="m-scene-chip">
+          <b id="mSceneNum">01</b>
+          <span id="mSceneName">月球生日会</span>
+          <span class="m-eq"><i></i><i></i><i></i></span>
+        </span>
+        <span class="m-fest-chip" id="mFestChip">🎂 生日惊喜</span>
+      </div>
+
+      <!-- Optional AI Twin Avatar Pip -->
+      <div class="m-twin-pip hidden" id="mTwinPip">
+        <img id="mTwinPipImg" alt="分身头像" />
+        <span>AI分身</span>
+      </div>
+
+      <!-- Swipe Hint + Live Variety Subtitle on Stage -->
+      <div class="m-stage-overlay-bottom">
+        <div class="m-connect-pill">
+          <i class="live-green"></i>
+          <span id="mConnectText">月球连线中</span>
+          <span class="m-sig-inline">TO <b id="mToPreview">阿梨</b></span>
+        </div>
+
+        <div class="m-live-subtitle" id="mLiveSubtitle">
+          报告阿梨！我直接把整颗月球做成草莓大蛋糕，外太空烟花已就位，祝你生日快乐！
+        </div>
+
+        <!-- Quick Thumb Avatar Reel (Swipe/Tap to Switch Superstar Instantly!) -->
+        <div class="m-cast-reel" id="mCastReel" role="tablist" aria-label="快捷切换大咖">
+          <!-- Populated by mobile.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM HALF: NATIVE FLOATING DARK-GLASS SHEET WITH 3 THUMB TABS -->
+    <section class="editor-sheet">
+      <!-- Segmented Step Tabs -->
+      <nav class="sheet-tabs" role="tablist">
+        <button type="button" class="s-tab active" data-pane="paneScene">
+          <span>🎭</span> 选节日与大咖
+        </button>
+        <button type="button" class="s-tab" data-pane="panePeople">
+          <span>✍️</span> 填主角与彩蛋
+        </button>
+        <button type="button" class="s-tab" data-pane="paneScript">
+          <span>🪄</span> 台词与揭晓
+        </button>
+      </nav>
+
+      <!-- Scrollable Pane Area -->
+      <div class="sheet-body" id="sheetBody">
+
+        <!-- PANE 1: FESTIVAL + CAST + VIRAL PRESETS -->
+        <div class="tab-pane active" id="paneScene">
+          <!-- Quick Viral Presets Horizontal Scroll -->
+          <div class="m-section">
+            <div class="m-sec-title">
+              <span>⚡ 一键套用爆款剧本</span>
+              <small>左右滑动</small>
+            </div>
+            <div class="h-scroll" id="mPresetsScroll">
+              <button type="button" class="m-preset" data-preset="moon_bday">🌙 包下月球过生日</button>
+              <button type="button" class="m-preset" data-preset="ocean_bday">🐧 海底乐团音乐会</button>
+              <button type="button" class="m-preset" data-preset="santa_xmas">🎅 圣诞老人揭秘</button>
+              <button type="button" class="m-preset" data-preset="caishen_cny">🧧 财神爷暴富点名</button>
+              <button type="button" class="m-preset" data-preset="cat_boba">🧋 霸总橘猫包热量</button>
+              <button type="button" class="m-preset" data-preset="ai_twin">🎭 本人AI分身登台</button>
+            </div>
+          </div>
+
+          <!-- Festival Selector -->
+          <div class="m-section">
+            <div class="m-sec-title">
+              <span>① 选择哪个节日</span>
+              <small id="mFestHint">自动切换氛围特效</small>
+            </div>
+            <div class="m-fest-grid" id="mFestGrid">
+              <!-- Populated by mobile.js -->
+            </div>
+            <div class="m-custom-fest hidden" id="mCustomFestWrap">
+              <input type="text" id="mCustomFestInput" maxlength="16" placeholder="输入自定义节日，如：结婚纪念日、乔迁之喜..." />
+            </div>
+          </div>
+
+          <!-- 6 Illustrated Cast Cards Horizontal Snap Carousel -->
+          <div class="m-section">
+            <div class="m-sec-title">
+              <span>② 全球海选 · 谁来出镜演</span>
+              <small>全员待命 · 6 位大咖</small>
+            </div>
+            <div class="m-cast-carousel" id="mCastCarousel">
+              <!-- Populated by mobile.js -->
+            </div>
+          </div>
+
+          <!-- Inline AI Twin Upload Panel (Only when AI Twin selected) -->
+          <div class="m-twin-panel hidden" id="mTwinPanel">
+            <div class="m-twin-head">
+              <b>🎭 AI 分身素材</b>
+              <span>请使用本人或已授权照片与声音</span>
+            </div>
+            <div class="m-twin-row">
+              <label class="m-upload-card">
+                <input type="file" id="mTwinPhotoInput" accept="image/*" hidden />
+                <img id="mTwinPhotoPrev" class="hidden" alt="照片预览" />
+                <div id="mTwinPhotoHint" class="m-upload-hint">
+                  <i>📸</i>
+                  <span>上传正面照</span>
+                </div>
+              </label>
+              <div class="m-voice-card">
+                <div class="m-voice-top">
+                  <span>🎙️ 5秒声纹</span>
+                  <b id="mVoiceTag">未录制</b>
+                </div>
+                <div class="m-wave" id="mVoiceWave">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button type="button" id="mBtnRecVoice" class="m-rec-btn">🔴 点击采集声纹</button>
+              </div>
+            </div>
+            <label class="m-auth-row">
+              <input type="checkbox" id="mTwinAuth" checked />
+              <span>确认已获本人照片与声音使用授权</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- PANE 2: RECIPIENT, SENDER, RELATION & EASTER EGG -->
+        <div class="tab-pane" id="panePeople">
+          <div class="m-field-pair">
+            <div class="m-field">
+              <label for="mInputTo">送给谁（被祝福人）<i>*</i></label>
+              <input id="mInputTo" type="text" maxlength="16" value="阿梨" placeholder="如：阿梨、王总" />
+            </div>
+            <div class="m-field">
+              <label for="mInputFrom">谁送的（祝福人）<i>*</i></label>
+              <input id="mInputFrom" type="text" maxlength="16" value="你的宇宙合伙人" placeholder="如：小明" />
+            </div>
+          </div>
+
+          <div class="m-field">
+            <label>你们的关系</label>
+            <div class="h-scroll" id="mRelChips">
+              <button type="button" class="m-chip active" data-val="闺蜜死党">👯 闺蜜死党</button>
+              <button type="button" class="m-chip" data-val="恋人伴侣">💞 恋人伴侣</button>
+              <button type="button" class="m-chip" data-val="老板客户">💼 老板客户</button>
+              <button type="button" class="m-chip" data-val="宝贝孩子">🧸 宝贝孩子</button>
+              <button type="button" class="m-chip" data-val="爸妈长辈">🏡 爸妈长辈</button>
+              <button type="button" class="m-chip" data-val="同事朋友">🎉 同事朋友</button>
+            </div>
+          </div>
+
+          <div class="m-field">
+            <label for="mInputEgg">
+              专属彩蛋细节 <span class="m-badge-hot">制造尖叫关键!</span>
+            </label>
+            <input id="mInputEgg" type="text" maxlength="40" value="一直念叨想去月球看星星" placeholder="写一个只有你们懂的小秘密或梗..." />
+            <div class="h-scroll m-egg-row">
+              <button type="button" class="m-egg-btn" data-egg="最近刚换了两颗牙">🦷 刚换两颗牙</button>
+              <button type="button" class="m-egg-btn" data-egg="每天离不开珍珠奶茶">🧋 每天喝奶茶</button>
+              <button type="button" class="m-egg-btn" data-egg="今年订单接到手软、数钱失眠">💰 暴富失眠</button>
+              <button type="button" class="m-egg-btn" data-egg="一直想去海边听海">🌊 想去听海</button>
+              <button type="button" class="m-egg-btn" data-egg="许愿永远18岁不加班">✨ 永远不加班</button>
+            </div>
+          </div>
+
+          <button type="button" class="m-next-step-btn" data-goto="paneScript">
+            下一步：定制台词与揭晓方式 →
+          </button>
+        </div>
+
+        <!-- PANE 3: SCRIPT, TONE & REVEAL MODE -->
+        <div class="tab-pane" id="paneScript">
+          <div class="m-field">
+            <div class="m-label-row">
+              <label>台词风格</label>
+              <button type="button" id="mBtnRegen" class="m-magic-btn">🪄 换一句高能词</button>
+            </div>
+            <div class="m-tone-grid" id="mToneGrid">
+              <button type="button" class="m-chip active" data-val="epic">🚀 脑洞震撼</button>
+              <button type="button" class="m-chip" data-val="funny">😂 爆笑整活</button>
+              <button type="button" class="m-chip" data-val="warm">🥹 温暖走心</button>
+              <button type="button" class="m-chip" data-val="wealth">🤑 霸气暴富</button>
+            </div>
+          </div>
+
+          <div class="m-field">
+            <div class="m-label-row">
+              <label for="mInputMsg">大咖祝福台词（实时同步画面）</label>
+              <small id="mCharCount">0 / 120</small>
+            </div>
+            <textarea id="mInputMsg" rows="3" maxlength="120" placeholder="写下你想让TA听到的话..."></textarea>
+          </div>
+
+          <div class="m-field">
+            <label>收礼人揭晓方式</label>
+            <div class="m-seg" id="mRevealSeg">
+              <button type="button" class="m-seg-btn active" data-val="mystery">🎁 盲盒悬念片尾揭晓</button>
+              <button type="button" class="m-seg-btn" data-val="public">✨ 开场直接亮出署名</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSISTENT THUMB-ZONE BOTTOM ACTION DOCK -->
+      <footer class="bottom-dock">
+        <button type="button" id="mBtnLink" class="dock-mini-btn" title="复制惊喜链接">
+          <i>🔗</i><span>链接</span>
+        </button>
+        <button type="button" id="mBtnPoster" class="dock-mini-btn" title="保存竖屏海报">
+          <i>📸</i><span>海报</span>
+        </button>
+        <button type="button" id="mBtnLaunch" class="dock-launch-btn">
+          <span class="dock-shine"></span>
+          <span>🎬 正式开拍 · 拆箱惊喜</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- =========================================================
+         IN-SHELL CLAPPERBOARD OVERLAY (9:16 FULL SCREEN)
+         ========================================================= -->
+    <div id="mClapper" class="m-overlay m-clapper hidden">
+      <div class="m-flash" id="mFlash"></div>
+      <div class="m-clap-box">
+        <div class="m-clap-top" id="mClapTop"></div>
+        <div class="m-clap-body">
+          <div class="m-clap-title">HIGOGO · 正式开拍</div>
+          <div class="m-clap-meta">
+            <div><small>SCENE</small><b id="mClapScene">01 月球生日会</b></div>
+            <div><small>TO</small><b id="mClapTo">阿梨</b></div>
+            <div><small>FROM</small><b id="mClapFrom">宇宙合伙人</b></div>
+            <div><small>TAKE</small><b>TAKE 01</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="m-render-wrap">
+        <div class="m-render-text" id="mRenderText">正在召集全球大咖片场就位...</div>
+        <div class="m-render-track"><div class="m-render-fill" id="mRenderFill"></div></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         IN-SHELL FULL-SCREEN SURPRISE PREMIERE THEATER
+         ========================================================= -->
+    <div id="mTheater" class="m-overlay m-theater hidden">
+      <canvas id="mFxCanvas" class="m-fx-canvas"></canvas>
+
+      <button type="button" id="mBtnCloseTheater" class="m-theater-exit">✕ 退出</button>
+
+      <!-- ACT 1: MYSTERY GIFT ORB -->
+      <div id="mAct1" class="m-act m-act-unbox">
+        <div class="m-unbox-tag">✨ HIGOGO 宇宙急件 · 请查收</div>
+        <div class="m-orb-wrap">
+          <div class="m-orb-ring r1"></div>
+          <div class="m-orb-ring r2"></div>
+          <button type="button" id="mBtnOpenOrb" class="m-orb-btn">
+            <span class="m-orb-emoji" id="mOrbEmoji">🌙</span>
+            <span class="m-orb-label">点击拆开</span>
+          </button>
+        </div>
+        <h2 class="m-unbox-title" id="mUnboxTitle">给 阿梨 的专属宇宙惊喜</h2>
+        <p class="m-unbox-sub" id="mUnboxSub">点击上方金色盲盒，体验TA打开瞬间的满屏尖叫！</p>
+        <div class="m-unbox-from" id="mUnboxFrom">🎁 神秘发送人将在片尾揭晓</div>
+      </div>
+
+      <!-- ACT 2: FULL-BLEED 9:16 MULTI-BEAT CINEMA -->
+      <div id="mAct2" class="m-act m-act-cinema hidden">
+        <div class="m-beat-bars" id="mBeatBars">
+          <div class="m-beat"><span></span></div>
+          <div class="m-beat"><span></span></div>
+          <div class="m-beat"><span></span></div>
+          <div class="m-beat"><span></span></div>
+        </div>
+
+        <img id="mCinemaImg" class="m-cinema-bg" src="assets/moon.jpg" alt="首映画面" />
+        <div class="m-cinema-scrim"></div>
+
+        <div class="m-cinema-top">
+          <span class="m-brand-mini"><b>H</b> HIGOGO 独家首映</span>
+          <span class="m-scene-chip"><b id="mCSceneNum">01</b><span id="mCSceneName">月球生日会</span></span>
+        </div>
+
+        <div class="m-cinema-twin hidden" id="mCinemaTwin">
+          <img id="mCinemaTwinImg" alt="AI分身" />
+          <span>✨ 本人AI分身</span>
+        </div>
+
+        <div class="m-callout" id="mCallout">
+          <span class="m-callout-kicker" id="mCKicker">★ 月球基地现场连线 ★</span>
+          <h3 class="m-callout-big" id="mCBig">阿梨，生日快乐！</h3>
+        </div>
+
+        <div class="m-cinema-bottom">
+          <div class="m-connect-pill">
+            <i class="live-green"></i>
+            <span id="mCConnect">月球连线中</span>
+            <span class="m-eq"><i></i><i></i><i></i></span>
+          </div>
+          <div class="m-cinema-sub" id="mCSub"></div>
+
+          <button type="button" id="mBtnBurst" class="m-burst-btn">🕯️ 点亮月球大蜡烛</button>
+
+          <!-- FINALE CARD -->
+          <div class="m-finale hidden" id="mFinale">
+            <div class="m-finale-card">
+              <div>送给独一无二的 <b id="mEndTo">阿梨</b></div>
+              <small>—— 来自 <b id="mEndFrom">你的宇宙合伙人</b> 的 <span id="mEndFest">生日惊喜</span></small>
+            </div>
+            <div class="m-finale-grid">
+              <button type="button" id="mBtnReplay" class="m-f-btn purple">🔄 再看一遍</button>
+              <button type="button" id="mBtnShareEnd" class="m-f-btn gold">🔗 复制惊喜链接</button>
+              <button type="button" id="mBtnPosterEnd" class="m-f-btn glass">📸 保存海报</button>
+              <button type="button" id="mBtnEditEnd" class="m-f-btn glass">✨ 我也定制</button>
+            </div>
+          </div>
+          <div class="m-tap-tip" id="mTapTip">👆 点屏幕任意位置放满屏烟花</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN-SHELL SAMPLES MODAL -->
+    <div id="mSamplesModal" class="m-overlay m-samples hidden">
+      <div class="m-samples-box">
+        <div class="m-samples-head">
+          <b>🎬 官方样片参考</b>
+          <button type="button" id="mCloseSamples" class="m-x-btn">✕</button>
+        </div>
+        <div class="m-samples-tabs">
+          <button type="button" class="m-stab active" data-video="5fff4db1598f9e9c67b3303050b682ab.mp4">🌙 月球 & 海底</button>
+          <button type="button" class="m-stab" data-video="6222229f6d230506fd342b17fc1a40a9.mp4">🎭 全球海选大咖</button>
+        </div>
+        <div class="m-video-box">
+          <video id="mVideoPlayer" controls playsinline preload="none" src="5fff4db1598f9e9c67b3303050b682ab.mp4"></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast inside Shell -->
+    <div id="mToast" class="m-toast hidden"></div>
+  </div>
+
+  <!-- Offscreen High-Res Poster Canvas -->
+  <canvas id="mPosterCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script src="mobile.js"></script>
+</body>
+</html>
